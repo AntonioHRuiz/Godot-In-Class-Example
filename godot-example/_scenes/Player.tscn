@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://7mpna5djqj17"]
+
+[ext_resource type="Script" uid="uid://5borii1vfawx" path="res://_scripts/Player.gd" id="1_33h2w"]
+[ext_resource type="Texture2D" uid="uid://vvue3mcii1q4" path="res://Spritesheets/spritesheet-characters-default.png" id="2_1mdib"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohj3n"]
+atlas = ExtResource("2_1mdib")
+region = Rect2(640, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kfkc"]
+atlas = ExtResource("2_1mdib")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8gxa"]
+atlas = ExtResource("2_1mdib")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frvat"]
+atlas = ExtResource("2_1mdib")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpfaa"]
+atlas = ExtResource("2_1mdib")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohj3n")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kfkc")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8gxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frvat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpfaa")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57qmd"]
+radius = 35.0
+height = 82.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1710486839]
+script = ExtResource("1_33h2w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=575620443]
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=189663840]
+position = Vector2(0, 23)
+shape = SubResource("CapsuleShape2D_57qmd")
